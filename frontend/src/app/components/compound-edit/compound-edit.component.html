@@ -1,0 +1,60 @@
+<div class="compound-edit">
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading compound details...</p>
+  </div>
+
+  <div *ngIf="error" class="error-container">
+    <mat-icon>error</mat-icon>
+    <p>{{ error }}</p>
+    <button mat-raised-button color="primary" routerLink="/compounds">
+      Back to Gallery
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !error" class="edit-content">
+    <mat-card class="edit-card">
+      <mat-card-header>
+        <mat-card-title>Edit Compound</mat-card-title>
+        <mat-card-subtitle *ngIf="compound">ID: {{ compound.id }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <form [formGroup]="compoundForm" (ngSubmit)="onSubmit()" class="edit-form">
+        <mat-card-content>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Compound Name</mat-label>
+            <input matInput formControlName="CompoundName" placeholder="Enter compound name">
+            <mat-error *ngIf="getFieldError('CompoundName')">{{ getFieldError('CompoundName') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Image URL</mat-label>
+            <input matInput formControlName="strImageSource" placeholder="Enter image URL">
+            <mat-hint>Optional: URL to compound image</mat-hint>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="CompoundDescription" 
+                      placeholder="Enter compound description" 
+                      rows="4"></textarea>
+            <mat-hint>Optional: Detailed description of the compound</mat-hint>
+          </mat-form-field>
+        </mat-card-content>
+
+        <mat-card-actions class="edit-actions">
+          <button mat-button type="button" (click)="onCancel()" [disabled]="saving">
+            <mat-icon>cancel</mat-icon>
+            Cancel
+          </button>
+          <button mat-raised-button color="primary" type="submit" 
+                  [disabled]="!compoundForm.valid || saving">
+            <mat-spinner *ngIf="saving" diameter="20"></mat-spinner>
+            <mat-icon *ngIf="!saving">save</mat-icon>
+            {{ saving ? 'Saving...' : 'Save Changes' }}
+          </button>
+        </mat-card-actions>
+      </form>
+    </mat-card>
+  </div>
+</div>

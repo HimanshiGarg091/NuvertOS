@@ -1,0 +1,53 @@
+<div class="compound-detail">
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading compound details...</p>
+  </div>
+
+  <div *ngIf="error" class="error-container">
+    <mat-icon>error</mat-icon>
+    <p>{{ error }}</p>
+    <button mat-raised-button color="primary" routerLink="/compounds">
+      Back to Gallery
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !error && compound" class="detail-content">
+    <mat-card class="detail-card">
+      <img mat-card-image [src]="getImageUrl(compound)" 
+           [alt]="compound.CompoundName" 
+           class="detail-image">
+      
+      <mat-card-content class="detail-info">
+        <h1>{{ compound.CompoundName }}</h1>
+        
+        <div *ngIf="compound.CompoundDescription" class="description">
+          <h3>Description</h3>
+          <p>{{ compound.CompoundDescription }}</p>
+        </div>
+
+        <div class="metadata">
+          <p><strong>ID:</strong> {{ compound.id }}</p>
+          <p *ngIf="compound.dateModified">
+            <strong>Modified:</strong> {{ compound.dateModified | date:'medium' }}
+          </p>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions class="detail-actions">
+        <button mat-raised-button color="primary" routerLink="/compounds">
+          <mat-icon>arrow_back</mat-icon>
+          Back to Gallery
+        </button>
+        <button mat-raised-button color="accent" [routerLink]="['/edit', compound.id]">
+          <mat-icon>edit</mat-icon>
+          Edit Compound
+        </button>
+        <button mat-raised-button color="warn" (click)="onDelete()">
+          <mat-icon>delete</mat-icon>
+          Delete
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

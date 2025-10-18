@@ -1,0 +1,66 @@
+.compound-edit {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.loading-container, .error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+
+  mat-icon {
+    font-size: 48px;
+    height: 48px;
+    width: 48px;
+    margin-bottom: 16px;
+  }
+}
+
+.edit-card {
+  max-width: 100%;
+}
+
+.edit-form {
+  .full-width {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  mat-form-field {
+    margin-bottom: 16px;
+  }
+}
+
+.edit-actions {
+  padding: 16px 24px;
+  justify-content: space-between;
+  gap: 16px;
+
+  button {
+    min-width: 120px;
+    
+    mat-spinner {
+      margin-right: 8px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .compound-edit {
+    padding: 16px;
+  }
+
+  .edit-actions {
+    flex-direction: column;
+    gap: 8px;
+
+    button {
+      width: 100%;
+      min-width: auto;
+    }
+  }
+}
